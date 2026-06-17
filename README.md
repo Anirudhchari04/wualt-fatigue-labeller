@@ -1,15 +1,85 @@
 # Explainable Driver-Fatigue Ground-Truth Labeller
 
-Generate **defensible, evidence-bearing fatigue stage labels** from driver-facing
-video using observable behavioural features and a **Mamdani fuzzy inference
-system**.
+> Generate **defensible, evidence-bearing fatigue-stage labels** from driver-facing video using observable behaviour and a **Mamdani fuzzy inference system** — fully offline, with no model training.
 
-> This is a **labelling / ground-truth-generation** tool, **not** a machine-learning
-> classifier and **not** a fatigue-prediction model. **No neural network is
-> trained anywhere.** The only pretrained component is Google's frozen MediaPipe
-> FaceMesh, used purely for landmark localisation. Everything downstream is
-> classical geometry + transparent fuzzy logic. The project runs **fully offline**
-> with **no cloud APIs**.
+<p>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white">
+  <img alt="MediaPipe FaceMesh" src="https://img.shields.io/badge/MediaPipe-FaceMesh-00897B">
+  <img alt="scikit-fuzzy" src="https://img.shields.io/badge/Fuzzy-scikit--fuzzy-orange">
+  <img alt="Runs offline" src="https://img.shields.io/badge/Runs-100%25%20offline-success">
+  <img alt="No model training" src="https://img.shields.io/badge/Model%20training-none-lightgrey">
+</p>
+
+**Repository:** https://github.com/Anirudhchari04/wualt-fatigue-labeller
+
+This is a **labelling / ground-truth-generation** tool — **not** a machine-learning
+classifier and **not** a fatigue-prediction model. **No neural network is trained
+anywhere.** The only pretrained component is Google's frozen MediaPipe FaceMesh,
+used purely for landmark localisation. Everything downstream is classical geometry
++ transparent fuzzy logic, running **fully offline** with **no cloud APIs**.
+
+### Why it's different
+- 🔍 **Explainable by design** — every label ships with the raw `evidence`, the dominant fuzzy rule, and plain-English `reasoning`.
+- 🤔 **Never guesses** — when the face isn't reliably visible the pipeline emits `unknown` and routes the window to human review instead of forcing a stage.
+- 📊 **Auditable** — a coverage report, review queue, and per-window justification are produced on every run.
+- 🖥️ **Interactive demo** — a Tkinter app lets you watch the pipeline reason on real clips in real time.
+
+---
+
+## Table of Contents
+- [Demo](#demo)
+- [Quickstart](#quickstart)
+- [Problem Statement](#1-problem-statement)
+- [Architecture](#2-architecture)
+- [Feature Extraction](#3-feature-extraction)
+- [Fuzzy Logic Design](#4-fuzzy-logic-design)
+- [Label Generation](#5-label-generation)
+- [How to Run](#6-how-to-run)
+- [Example Output](#7-example-output)
+- [Limitations](#8-limitations)
+- [Project Structure](#project-structure)
+
+---
+
+## Demo
+
+The interactive Tkinter app (`python -m scripts.gui`) runs the full offline
+pipeline and visualises the reasoning behind every analysis window. Its four tabs
+cover **Live Analysis**, a **Run Summary** dashboard, the **Human Review** queue,
+and an **Assignment Demo** overview.
+
+### Live analysis — per-window reasoning + evidence
+![Live analysis tab showing a Microsleep Risk window with reasoning bullets](docs/images/live-analysis.png)
+
+### Honest "Unknown" — the system declines to label poor data
+![Unknown window because the face is not visible in enough frames](docs/images/unknown-window.png)
+
+### Run summary — coverage, confidence & outcome dashboard
+![Run summary dashboard with stage distribution and aggregated evidence](docs/images/run-summary.png)
+
+> The three screenshots above live in [`docs/images/`](docs/images). If they don't
+> render, add `live-analysis.png`, `unknown-window.png`, and `run-summary.png` to
+> that folder.
+
+---
+
+## Quickstart
+
+```bash
+# 1. install dependencies (Python 3.12)
+pip install -r requirements.txt
+
+# 2a. launch the interactive demo
+python -m scripts.gui
+
+# 2b. or label a video from the command line
+python -m src.main --video path/to/d_1.mp4 --output outputs/d_1.json
+```
+
+The demo's **sample buttons** span the full label range — Alert, Mild, Moderate,
+Severe, Microsleep Risk, plus an **Unknown** (no-face) example. Sample clips are
+read from a local **SUST-DDD** dataset (not bundled — see [Limitations](#8-limitations));
+buttons appear disabled if the dataset isn't present.
 
 ---
 
@@ -315,22 +385,31 @@ An Unknown record:
 ## Project Structure
 
 ```
-src/
-  config.py
-  utils.py
-  eye_metrics.py
-  mouth_metrics.py
-  head_pose.py
-  feature_extractor.py
-  video_processor.py
-  fuzzy_engine.py
-  label_generator.py
-  main.py
+src/                 # core offline pipeline
+  config.py            # tunable thresholds (typed dataclass)
+  utils.py             # logging, timestamps, smoothing, JSON I/O
+  eye_metrics.py       # EAR, blinks, PERCLOS, microsleep
+  mouth_metrics.py     # MAR, yawn detection
+  head_pose.py         # pitch/yaw/roll via solvePnP, nod detection
+  feature_extractor.py # FaceMesh per-frame + window aggregation
+  video_processor.py   # frame streaming + windowing
+  fuzzy_engine.py      # Mamdani fuzzy inference system
+  label_generator.py   # score → stage, confidence, Unknown gating
+  coverage.py          # run-level coverage report
+  reasoning.py         # plain-English explanation bullets
+  main.py              # command-line entry point
+scripts/
+  gui.py               # interactive Tkinter demo (python -m scripts.gui)
+  annotate_video.py    # render landmark overlays
+  rank_videos.py       # batch ranking helper
+docs/images/           # README screenshots
 outputs/
-  sample_labels.json
+  sample_labels.json   # example output
 tests/
   test_pipeline.py
-legacy/            # previous (pre-refactor) implementation, archived
+  test_coverage_review.py
+legacy/                # previous (pre-refactor) implementation, archived
 requirements.txt
 README.md
 ```
+
