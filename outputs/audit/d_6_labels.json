@@ -1,0 +1,36 @@
+[
+  {
+    "window_start": "00:00:00",
+    "window_end": "00:00:10",
+    "fatigue_stage": 1,
+    "stage_name": "Mild Drowsiness",
+    "fatigue_score": 37.6,
+    "confidence": 0.875,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "few head nods + some yawns -> Mild",
+    "reasoning": [
+      "High eye-closure (PERCLOS 39%) — strong drowsiness indicator.",
+      "Longest single eye-closure was 1.1s — longer than a normal blink.",
+      "1 yawn(s) detected — a mild fatigue cue.",
+      "No head nods / forward droops.",
+      "Fuzzy inference combined these into a fatigue score of 37.6/100, mapping to Stage 1 (Mild Drowsiness).",
+      "Confidence 0.875 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 100% of frames, landmark success 100%, dark frames 0%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 38.7,
+      "yawn_count": 1,
+      "head_nods": 0,
+      "max_eye_closure_sec": 1.07,
+      "blink_count": 8,
+      "average_blink_duration_sec": 0.158,
+      "average_yawn_duration_sec": 1.8,
+      "microsleep_count": 0,
+      "longest_microsleep_sec": 0.0,
+      "face_visibility_pct": 100.0
+    },
+    "source_video": "d_6.mp4"
+  }
+]

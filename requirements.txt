@@ -1,0 +1,14 @@
+# Explainable driver-fatigue labeller — offline, pretrained-only dependencies.
+# No model training, no fine-tuning, no cloud APIs.
+mediapipe==0.10.14
+opencv-python==4.10.0.84
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.0
+scikit-fuzzy==0.5.0
+networkx==3.6.1
+scipy==1.13.0
+
+# Test only (not required to run the core labeller):
+pytest==8.2.0
+

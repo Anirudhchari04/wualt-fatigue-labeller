@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+data/reports/
+
+# Large datasets & media — do not commit (multi-GB / machine-specific)
+data/sust_ddd/
+data/cew/
+data/real_input/
+data/real_output/
+sample_videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Windows / OneDrive
+desktop.ini

@@ -1,0 +1,36 @@
+[
+  {
+    "window_start": "00:00:00",
+    "window_end": "00:00:10",
+    "fatigue_stage": 2,
+    "stage_name": "Moderate Vigilance Decline",
+    "fatigue_score": 58.0,
+    "confidence": 0.849,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "few yawns + high eye-closure -> Moderate",
+    "reasoning": [
+      "Very high eye-closure (PERCLOS 45%) — eyes shut much of the window.",
+      "Longest eye-closure was only 0.9s — consistent with normal blinking.",
+      "No yawns detected.",
+      "1 head nod(s) — occasional downward head motion.",
+      "Fuzzy inference combined these into a fatigue score of 58.0/100, mapping to Stage 2 (Moderate Vigilance Decline).",
+      "Confidence 0.849 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 100% of frames, landmark success 100%, dark frames 0%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 44.7,
+      "yawn_count": 0,
+      "head_nods": 1,
+      "max_eye_closure_sec": 0.87,
+      "blink_count": 5,
+      "average_blink_duration_sec": 0.24,
+      "average_yawn_duration_sec": 0.0,
+      "microsleep_count": 0,
+      "longest_microsleep_sec": 0.0,
+      "face_visibility_pct": 100.0
+    },
+    "source_video": "d_13.mp4"
+  }
+]

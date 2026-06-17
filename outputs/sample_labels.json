@@ -1,0 +1,196 @@
+[
+  {
+    "window_start": "00:00:00",
+    "window_end": "00:05:00",
+    "fatigue_stage": 0,
+    "stage_name": "Alert",
+    "fatigue_score": 7.8,
+    "confidence": 0.985,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "low eye-closure + few yawns -> Alert",
+    "reasoning": [
+      "Eyes open almost continuously (PERCLOS 5%) — a clear alertness sign.",
+      "Longest eye-closure was only 0.3s — consistent with normal blinking.",
+      "No yawns detected.",
+      "No head nods / forward droops.",
+      "Fuzzy inference combined these into a fatigue score of 7.8/100, mapping to Stage 0 (Alert).",
+      "Confidence 0.985 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 98% of frames, landmark success 98%, dark frames 2%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 5,
+      "yawn_count": 0,
+      "head_nods": 0,
+      "max_eye_closure_sec": 0.3,
+      "blink_count": 40,
+      "average_blink_duration_sec": 0.2,
+      "average_yawn_duration_sec": 0,
+      "microsleep_count": 0,
+      "longest_microsleep_sec": 0,
+      "face_visibility_pct": 97.8
+    }
+  },
+  {
+    "window_start": "00:05:00",
+    "window_end": "00:10:00",
+    "fatigue_stage": 1,
+    "stage_name": "Mild Drowsiness",
+    "fatigue_score": 21.5,
+    "confidence": 0.876,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "few head nods + short eye-closure -> Mild",
+    "reasoning": [
+      "Slightly elevated eye-closure (PERCLOS 12%) — early drowsiness.",
+      "Longest eye-closure was only 0.6s — consistent with normal blinking.",
+      "4 yawns detected — repeated yawning suggests growing fatigue.",
+      "No head nods / forward droops.",
+      "Fuzzy inference combined these into a fatigue score of 21.5/100, mapping to Stage 1 (Mild Drowsiness).",
+      "Confidence 0.876 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 98% of frames, landmark success 98%, dark frames 2%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 12,
+      "yawn_count": 4,
+      "head_nods": 0,
+      "max_eye_closure_sec": 0.6,
+      "blink_count": 28,
+      "average_blink_duration_sec": 0.2,
+      "average_yawn_duration_sec": 1.8,
+      "microsleep_count": 0,
+      "longest_microsleep_sec": 0,
+      "face_visibility_pct": 97.8
+    }
+  },
+  {
+    "window_start": "00:10:00",
+    "window_end": "00:15:00",
+    "fatigue_stage": 2,
+    "stage_name": "Moderate Vigilance Decline",
+    "fatigue_score": 56.8,
+    "confidence": 0.931,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "moderate eye-closure + some head nods -> Moderate",
+    "reasoning": [
+      "High eye-closure (PERCLOS 28%) — strong drowsiness indicator.",
+      "Longest single eye-closure was 1.4s — longer than a normal blink.",
+      "12 yawns detected — frequent yawning is a strong drowsiness sign.",
+      "8 head nods — repeated head-bobbing is a late-stage drowsiness sign.",
+      "Fuzzy inference combined these into a fatigue score of 56.8/100, mapping to Stage 2 (Moderate Vigilance Decline).",
+      "Confidence 0.931 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 98% of frames, landmark success 98%, dark frames 2%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 28,
+      "yawn_count": 12,
+      "head_nods": 8,
+      "max_eye_closure_sec": 1.4,
+      "blink_count": 40,
+      "average_blink_duration_sec": 0.2,
+      "average_yawn_duration_sec": 2.0,
+      "microsleep_count": 0,
+      "longest_microsleep_sec": 0,
+      "face_visibility_pct": 97.8
+    }
+  },
+  {
+    "window_start": "00:15:00",
+    "window_end": "00:20:00",
+    "fatigue_stage": 3,
+    "stage_name": "Severe Drowsiness",
+    "fatigue_score": 64.1,
+    "confidence": 0.839,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "frequent yawns + frequent head nods -> Severe",
+    "reasoning": [
+      "Very high eye-closure (PERCLOS 43%) — eyes shut much of the window.",
+      "Detected 1 microsleep event(s); the longest single eye-closure lasted 2.3s (>= 2s threshold) — microsleep risk.",
+      "20 yawns detected — frequent yawning is a strong drowsiness sign.",
+      "16 head nods — repeated head-bobbing is a late-stage drowsiness sign.",
+      "Fuzzy inference combined these into a fatigue score of 64.1/100, mapping to Stage 3 (Severe Drowsiness).",
+      "Confidence 0.839 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 98% of frames, landmark success 98%, dark frames 2%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 43,
+      "yawn_count": 20,
+      "head_nods": 16,
+      "max_eye_closure_sec": 2.3,
+      "blink_count": 40,
+      "average_blink_duration_sec": 0.2,
+      "average_yawn_duration_sec": 2.4,
+      "microsleep_count": 1,
+      "longest_microsleep_sec": 2.3,
+      "face_visibility_pct": 97.8
+    }
+  },
+  {
+    "window_start": "00:20:00",
+    "window_end": "00:25:00",
+    "fatigue_stage": 4,
+    "stage_name": "Microsleep Risk",
+    "fatigue_score": 81.8,
+    "confidence": 0.906,
+    "needs_review": false,
+    "review_reason": null,
+    "coverage_eligible": true,
+    "top_rule": "high eye-closure + long eye-closure -> MicrosleepRisk",
+    "reasoning": [
+      "Very high eye-closure (PERCLOS 61%) — eyes shut much of the window.",
+      "Detected 3 microsleep event(s); the longest single eye-closure lasted 3.4s (>= 2s threshold) — microsleep risk.",
+      "10 yawns detected — frequent yawning is a strong drowsiness sign.",
+      "18 head nods — repeated head-bobbing is a late-stage drowsiness sign.",
+      "Fuzzy inference combined these into a fatigue score of 81.8/100, mapping to Stage 4 (Microsleep Risk).",
+      "Confidence 0.906 — blended from face visibility, landmark success, and how cleanly the inputs matched the fuzzy rules.",
+      "Face visible in 98% of frames, landmark success 98%, dark frames 2%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 61,
+      "yawn_count": 10,
+      "head_nods": 18,
+      "max_eye_closure_sec": 3.4,
+      "blink_count": 40,
+      "average_blink_duration_sec": 0.2,
+      "average_yawn_duration_sec": 2.1,
+      "microsleep_count": 3,
+      "longest_microsleep_sec": 3.4,
+      "face_visibility_pct": 97.8
+    }
+  },
+  {
+    "window_start": "00:25:00",
+    "window_end": "00:30:00",
+    "fatigue_stage": "unknown",
+    "stage_name": "Unknown",
+    "fatigue_score": null,
+    "confidence": null,
+    "needs_review": true,
+    "review_reason": "unknown:poor_visibility",
+    "coverage_eligible": false,
+    "top_rule": null,
+    "reasoning": [
+      "Labelled UNKNOWN because the face was visible in too few frames — we never force a label on poor data.",
+      "Face visible in 22% of frames, landmark success 22%, dark frames 70%."
+    ],
+    "evidence": {
+      "eye_closure_pct": 5,
+      "yawn_count": 0,
+      "head_nods": 0,
+      "max_eye_closure_sec": 0.3,
+      "blink_count": 40,
+      "average_blink_duration_sec": 0.2,
+      "average_yawn_duration_sec": 0,
+      "microsleep_count": 0,
+      "longest_microsleep_sec": 0,
+      "face_visibility_pct": 22
+    },
+    "reason": "poor_visibility"
+  }
+]

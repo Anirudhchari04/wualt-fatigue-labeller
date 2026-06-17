@@ -1,0 +1,15 @@
+[
+  {
+    "video": "sample.mp4",
+    "window_start": "00:25:00",
+    "window_end": "00:30:00",
+    "stage": "unknown",
+    "confidence": null,
+    "review_reason": "unknown:poor_visibility",
+    "active_failure_modes": [
+      "partial_visibility",
+      "elevated_darkness",
+      "reduced_landmark_tracking"
+    ]
+  }
+]

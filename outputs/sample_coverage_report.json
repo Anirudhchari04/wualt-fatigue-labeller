@@ -1,0 +1,17 @@
+{
+  "total_windows": 6,
+  "confident_windows": 5,
+  "unknown_windows": 1,
+  "review_windows": 1,
+  "coverage_percentage": 83.3,
+  "mean_confidence": 0.907,
+  "stage_distribution": {
+    "Alert": 1,
+    "Mild Drowsiness": 1,
+    "Moderate Vigilance Decline": 1,
+    "Severe Drowsiness": 1,
+    "Microsleep Risk": 1,
+    "Unknown": 1
+  },
+  "meets_60pct_target": true
+}
