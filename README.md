@@ -78,8 +78,40 @@ python -m src.main --video path/to/d_1.mp4 --output outputs/d_1.json
 
 The demo's **sample buttons** span the full label range — Alert, Mild, Moderate,
 Severe, Microsleep Risk, plus an **Unknown** (no-face) example. Sample clips are
-read from a local **SUST-DDD** dataset (not bundled — see [Limitations](#8-limitations));
+read from a local **SUST-DDD** dataset (not bundled — see [Dataset](#dataset-sust-ddd));
 buttons appear disabled if the dataset isn't present.
+
+---
+
+## Dataset (SUST-DDD)
+
+This project is validated against the **SUST Driver Drowsiness Dataset
+(SUST-DDD)** — real-drive, driver-facing clips from 19 participants recorded on
+their own phones. Each clip is labelled by behaviour:
+
+| Folder | Naming | Meaning |
+|--------|--------|---------|
+| `drowsiness/`     | `d_X.mp4` | participant exhibits drowsy behaviour |
+| `not drowsiness/` | `n_X.mp4` | participant exhibits non-drowsy behaviour |
+
+> **The dataset is *not* included in this repository.** It is ~4.4 GB across
+> ~2,000 videos — far beyond what a Git repository should hold. Download it from
+> the original authors (search for *"SUST-DDD: A Real-Drive Dataset for Driver
+> Drowsiness Detection"*) and **please cite their article** if you use it.
+
+### Expected local layout
+
+Point the tools at your local copy. The GUI looks for either a workspace copy or
+the dataset on disk, in this order:
+
+```
+data/sust_ddd/not drowsiness/   # or  data/not drowsiness/
+SUST Driver Drowsiness Dataset/not drowsiness/
+SUST Driver Drowsiness Dataset/drowsiness/
+```
+
+If no dataset is found the demo still launches — the sample buttons are simply
+disabled. The command-line labeller works on any `--video` path regardless.
 
 ---
 
